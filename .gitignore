@@ -1,0 +1,28 @@
+# frontend
+node_modules/
+dist/
+build/
+
+# backend
+__pycache__/
+*.pyc
+venv/
+
+# environment
+.env
+.env.*
+
+# datasets
+datasets/
+
+# model files
+*.pt
+*.onnx
+*.weights
+
+# misc
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

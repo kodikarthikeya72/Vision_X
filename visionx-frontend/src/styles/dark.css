@@ -1,0 +1,254 @@
+/* =========================
+   DARK THEME (TEAL/EMERALD)
+   ========================= */
+
+/* === LOCK FONT ACROSS LIGHT & DARK MODE === */
+body,
+body.light,
+body.dark {
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+/* Base dark background */
+body.dark {
+  background-color: #021c1a;  /* deep teal */
+  color: #e6f7f5;
+  overflow: hidden;           /* prevent unwanted scroll */
+}
+
+/* =========================
+   SIDEBAR (DARK)
+   ========================= */
+
+body.dark .sidebar {
+  background: linear-gradient(180deg, #022c22, #064e3b);
+  box-shadow: 4px 0 15px rgba(0, 0, 0, 0.3);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: visible !important;
+}
+
+/* Sidebar items */
+body.dark .sidebar a {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.dark .sidebar a:hover {
+  background: rgba(16, 185, 129, 0.25);
+}
+
+/* Active menu */
+body.dark .sidebar .active-link {
+  background: #10b981;
+  color: #022c22;
+}
+
+/* Softer glow indicator */
+body.dark .sidebar .glow-active::before {
+  background: #6ee7b7;
+  box-shadow: 0 0 8px rgba(110, 231, 183, 0.7);
+  z-index: 1;
+}
+
+/* Animated border (teal gradient) */
+body.dark .sidebar::after {
+  background: linear-gradient(180deg, #34d399, #10b981, #059669);
+  z-index: 1;
+}
+
+/* -------- Tooltip (Dark) -------- */
+body.dark .sidebar .tooltip {
+  background: #064e3b;
+  color: #e6f7f5;
+  border: 1px solid #065f46;
+  z-index: 99999 !important;
+}
+
+/* Fixed tooltip position when collapsed */
+.sidebar.collapsed .tooltip {
+  position: fixed;
+  left: 80px;
+  transform: translateY(-50%);
+  background: #064e3b;
+  color: #e6f7f5;
+  border: 1px solid #065f46;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  z-index: 9999;
+}
+
+/* =========================
+   NAVBAR (DARK)
+   ========================= */
+
+body.dark .navbar {
+  background: #064e3b;
+  color: #e6f7f5;
+  border: 1px solid #065f46;
+}
+
+/* =========================
+   PANELS / GLOBAL VARIABLES
+   ========================= */
+
+:root {
+  --panel-bg: #064e3b;
+  --text-color: #e6f7f5;
+}
+
+/* Detect page layout (same height panels, no scroll) */
+.detect-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 20px;
+  min-height: 70vh;
+  
+}
+
+.detect-panel {
+  height: 100%;
+  overflow-y: auto;
+}
+
+/* =========================
+   BUTTONS (DARK)
+   ========================= */
+
+button,
+.primary-btn,
+.secondary-btn,
+.outline-btn,
+.file-label {
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Default button in dark mode */
+body.dark button {
+  background: #10b981;
+  color: #022c22;
+  border: none;
+}
+
+body.dark button:hover {
+  background: #34d399;
+}
+
+/* =========================
+   FILE UPLOAD / ALIGNMENT
+   ========================= */
+
+.upload-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.image-preview-box {
+  margin-left: 160px; /* shifted right */
+}
+
+/* Webcam alignment same as image */
+.webcam-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.webcam-box {
+  margin-left: 160px;
+}
+
+/* =========================
+   SPINNER / FPS / ALERT (DARK)
+   ========================= */
+
+body.dark .spinner-text {
+  color: #e6f7f5;
+}
+
+body.dark .teal-spinner {
+  border: 4px solid rgba(110, 231, 183, 0.2);
+  border-top: 4px solid #6ee7b7;
+}
+
+body.dark .fps-badge {
+  background: rgba(110, 231, 183, 0.9);
+  color: #022c22;
+}
+
+body.dark .alert-banner {
+  background: #450a0a;
+  color: #fecaca;
+  border-left: 6px solid #f87171;
+}
+
+/* =========================
+   MODERN DROPDOWN (DARK)
+   ========================= */
+
+.modern-select-wrapper {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.modern-select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  background: var(--panel-bg, #064e3b);
+  color: var(--text-color, #e6f7f5);
+  font-size: 14px;
+  cursor: pointer;
+  outline: none;
+}
+
+.modern-select:hover {
+  border-color: #10b981;
+}
+
+.modern-select:focus {
+  border-color: #10b981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+}
+/* Ensure alerts are always visible inside panel */
+.detect-panel {
+  padding-bottom: 20px;
+}
+
+.detect-panel > div:last-child {
+  min-height: 80px;
+}
+/* ===== SUSPICIOUS ALERT POPUP ===== */
+.suspicious-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.suspicious-modal {
+  background: white;
+  padding: 20px 24px;
+  border-radius: 14px;
+  width: 320px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+body.dark .suspicious-modal {
+  background: #064e3b;
+  color: #e6f7f5;
+}
